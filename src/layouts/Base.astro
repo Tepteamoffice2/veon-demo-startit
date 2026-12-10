@@ -5,6 +5,7 @@ import "../styles/site.css";
 
 interface Props { lang: string; title: string; description: string; canonical?: string; }
 const { lang, title, description, canonical } = Astro.props;
+const B = import.meta.env.BASE_URL;
 ---
 <!doctype html>
 <html lang={lang} data-rec="R-204">
@@ -19,13 +20,13 @@ const { lang, title, description, canonical } = Astro.props;
     <meta property="og:locale" content="uk_UA" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content="/img/logo-144.png" />
+    <meta property="og:image" content={`${B}img/logo-144.png`} />
     <meta name="robots" content="noindex" />
     <meta name="theme-color" content="#F4F5F7" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preload" href="/fonts/FixelDisplay-ExtraBold.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/FixelText-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" type="image/png" sizes="32x32" href={`${B}favicon-32.png`} />
+    <link rel="apple-touch-icon" href={`${B}apple-touch-icon.png`} />
+    <link rel="preload" href={`${B}fonts/FixelDisplay-ExtraBold.woff2`} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={`${B}fonts/FixelText-Regular.woff2`} as="font" type="font/woff2" crossorigin />
     <slot name="head" />
     <style is:global>
       html, body { overflow-x: clip; }

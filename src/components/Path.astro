@@ -8,6 +8,7 @@ const steps = [
   { level: levels[2], what: "Комплексна, поглиблена з програмування (IoT та ШІ) або спеціалізована підготовка", time: "2 роки" },
   { level: levels[3], what: "Веб-розробка, професійний дизайн або розробка ПЗ. IoT", time: "10 місяців" },
 ];
+const B = import.meta.env.BASE_URL;
 ---
 <Section id="path" class="path">
   <div class="container">
@@ -29,8 +30,8 @@ const steps = [
     <div class="path__studios">
       <figure class="path__photo">
         <img
-          src="/img/pidlitky-640.webp"
-          srcset="/img/pidlitky-420.webp 420w, /img/pidlitky-640.webp 640w, /img/pidlitky-860.webp 860w"
+          src={`${B}img/pidlitky-640.webp`}
+          srcset={`${B}img/pidlitky-420.webp 420w, ${B}img/pidlitky-640.webp 640w, ${B}img/pidlitky-860.webp 860w`}
           sizes="(min-width: 1024px) 560px, 100vw"
           width="860" height="573" loading="lazy" decoding="async"
           alt="Двоє старшокласників працюють за ноутбуками на занятті в академії"

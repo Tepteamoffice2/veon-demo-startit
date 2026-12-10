@@ -9,13 +9,14 @@ const nav = [
   { href: "#faq", label: "Питання" },
   { href: "#zapys", label: "Контакти" },
 ];
+const B = import.meta.env.BASE_URL;
 ---
 <header class="site-header" data-rec="R-004">
   <div class="container site-header__row">
     <a class="logo" href="#top" aria-label="Академія СТАРТ_ІТ — на початок сторінки">
       <picture>
-        <source type="image/webp" srcset="/img/logo-48.webp 1x, /img/logo-96.webp 2x" />
-        <img src="/img/logo-48.png" srcset="/img/logo-96.png 2x" width="69" height="48" alt="СТАРТ_ІТ" />
+        <source type="image/webp" srcset={`${B}img/logo-48.webp 1x, ${B}img/logo-96.webp 2x`} />
+        <img src={`${B}img/logo-48.png`} srcset={`${B}img/logo-96.png 2x`} width="69" height="48" alt="СТАРТ_ІТ" />
       </picture>
       <span class="logo__name">Львівська<br />Академія</span>
     </a>

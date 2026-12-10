@@ -1,6 +1,7 @@
 ---
 import Section from "./Section.astro";
 import { partners } from "../data/site";
+const B = import.meta.env.BASE_URL;
 ---
 <Section id="approach" class="approach">
   <div class="container approach__grid">
@@ -28,8 +29,8 @@ import { partners } from "../data/site";
 
     <figure class="approach__photo" data-rec="R-009,R-101">
       <img
-        src="/img/zanyattya-640.webp"
-        srcset="/img/zanyattya-420.webp 420w, /img/zanyattya-640.webp 640w, /img/zanyattya-860.webp 860w"
+        src={`${B}img/zanyattya-640.webp`}
+        srcset={`${B}img/zanyattya-420.webp 420w, ${B}img/zanyattya-640.webp 640w, ${B}img/zanyattya-860.webp 860w`}
         sizes="(min-width: 1024px) 600px, 100vw"
         width="860" height="573" loading="lazy" decoding="async"
         alt="Учні молодшого віку на занятті за ноутбуками"
