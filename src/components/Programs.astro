@@ -1,0 +1,81 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { programs, levels, AGES } from "../data/site";
+
+const byId = new Map(programs.map((p) => [p.id, p]));
+---
+<Section id="programs" rec="R-005,R-103" class="programs">
+  <div class="container">
+    <div class="section-head">
+      <h2>Програма за віком дитини</h2>
+      <p class="section-head__lead">Оберіть вік — побачите програми, тривалість і ціну за місяць. Вікові рамки програм перетинаються, тож деякі курси підходять для двох рівнів.</p>
+    </div>
+
+    <div class="age-tabs" role="tablist" aria-label="Вік дитини">
+      {levels.map((l, i) => (
+        <button
+          class="age-tab"
+          type="button"
+          role="tab"
+          id={`tab-${l.id}`}
+          aria-controls={`panel-${l.id}`}
+          aria-selected={i === 0 ? "true" : "false"}
+          tabindex={i === 0 ? 0 : -1}
+          data-age={l.id}
+        >
+          {l.label}<span class="age-tab__unit"> років</span>
+        </button>
+      ))}
+    </div>
+
+    <div class="age-map" aria-hidden="true">
+      <ul class="age-map__bars">
+        {programs.map((p, idx) => (
+          <li
+            class:list={["map-bar", { "map-bar--major": p.major }]}
+            style={`--from:${p.from - 7};--to:${p.to - 6};--row:${idx + 1}`}
+            data-levels={levels.filter((l) => l.programs.includes(p.id)).map((l) => l.id).join(" ")}
+          >
+            <span class="map-bar__name">{p.bar}</span>
+            <span class="map-bar__ages">{p.from}–{p.to}</span>
+          </li>
+        ))}
+      </ul>
+      <ol class="age-map__ticks" aria-hidden="true">
+        {AGES.map((a) => <li><span class="tick__num" data-n={a}></span><span class="tick__mark"></span></li>)}
+      </ol>
+    </div>
+
+    {levels.map((l, i) => (
+      <div class="age-panel" role="tabpanel" id={`panel-${l.id}`} aria-labelledby={`tab-${l.id}`} data-age={l.id} data-initial={i === 0 ? "true" : undefined}>
+        <h3 class="age-panel__title">{l.label} років</h3>
+        <ul class="prog-list">
+          {l.programs.map((id) => {
+            const p = byId.get(id)!;
+            return (
+              <li class:list={["prog", { "prog--major": p.major }]}>
+                <h4 class="prog__name">{p.name}</h4>
+                <dl class="prog__facts">
+                  <div><dt>Вік</dt><dd>{p.ages}</dd></div>
+                  <div><dt>Тривалість</dt><dd>{p.duration}</dd></div>
+                  <div><dt>Формат</dt><dd>{p.format ?? "Очно, Федьковича, 60А"}</dd></div>
+                  {p.interview && <div><dt>Вступ</dt><dd>За співбесідою</dd></div>}
+                </dl>
+                <p class="prog__price">{p.price}</p>
+                {p.note && <p class="prog__note">{p.note}</p>}
+                <div class="prog__actions">
+                  <a class="btn btn--line" href="#zapys" data-program={p.name} data-age={l.id}>
+                    <span>Записатися на пробне</span> <Icon name="arrow" size={18} />
+                  </a>
+                  <FutureLink note="Розділ у розробці" class="prog__more">Програма курсу</FutureLink>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    ))}
+  </div>
+</Section>

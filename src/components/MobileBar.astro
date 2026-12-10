@@ -1,0 +1,9 @@
+---
+import Icon from "./Icon.astro";
+import { contacts } from "../data/site";
+---
+<div class="mobile-bar" data-rec="R-003,R-103,GA-R005" aria-label="Швидкий запис" role="region">
+  <a class="btn btn--accent mobile-bar__main" href="#zapys">Записатися на пробне</a>
+  <a class="mobile-bar__icon" href={contacts.viber} aria-label="Написати у Viber"><Icon name="viber" size={22} /></a>
+  <a class="mobile-bar__icon" href={contacts.telegram} aria-label="Написати в Telegram"><Icon name="telegram" size={22} /></a>
+</div>

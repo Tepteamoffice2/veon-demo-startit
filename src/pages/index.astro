@@ -1,0 +1,67 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Programs from "../components/Programs.astro";
+import Path from "../components/Path.astro";
+import Approach from "../components/Approach.astro";
+import Prices from "../components/Prices.astro";
+import Formats from "../components/Formats.astro";
+import Faq from "../components/Faq.astro";
+import Zapys from "../components/Zapys.astro";
+import Footer from "../components/Footer.astro";
+import MobileBar from "../components/MobileBar.astro";
+import { programs, faq, socials } from "../data/site";
+
+const title = "Комп'ютерні курси для дітей 8–17 років у Львові | Start IT";
+const description = "Програмування, робототехніка, веб і дизайн для школярів 8–17 років. Ціни від 2 400 грн/міс, безкоштовне пробне заняття. Львів, Федьковича 60А, і онлайн.";
+
+const priceNumber = (s: string) => Number(s.replace(/[^\d]/g, ""));
+const org = {
+  "@type": "EducationalOrganization",
+  "@id": "#org",
+  name: "Львівська Академія СТАРТ_ІТ",
+  legalName: "ТОВ «Львівська Академія СТАРТ- ІТ»",
+  telephone: ["+380676764705", "+380953096884"],
+  email: "academy@startit.lviv.ua",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "вул. Федьковича, 60А, БЦ «Технопарк»",
+    addressLocality: "Львів",
+    postalCode: "79018",
+    addressCountry: "UA",
+  },
+  sameAs: socials.map((s) => s.href),
+};
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    org,
+    ...programs.map((p) => ({
+      "@type": "Course",
+      name: p.name,
+      description: `${p.ages}, ${p.duration}`,
+      provider: { "@id": "#org" },
+      offers: { "@type": "Offer", category: "Paid", price: priceNumber(p.price), priceCurrency: "UAH" },
+    })),
+    {
+      "@type": "FAQPage",
+      mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    },
+  ],
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <Header slot="header" />
+  <Hero />
+  <Programs />
+  <Path />
+  <Approach />
+  <Prices />
+  <Formats />
+  <Faq />
+  <Zapys />
+  <Footer slot="footer" />
+  <MobileBar slot="footer" />
+</Base>

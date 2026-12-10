@@ -1,0 +1,26 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+---
+<Section id="prices" class="prices">
+  <div class="container prices__grid">
+    <div class="prices__main">
+      <h2>Ціни та розклад</h2>
+      <p class="price-big"><span class="price-big__from">від</span> 2 400 <span class="price-big__unit">грн/міс</span></p>
+      <p class="prices__range">До 4 270 грн/міс залежно від програми. Ціна кожної програми — у підборі за віком вище.</p>
+    </div>
+    <div class="prices__terms">
+      <ul class="terms">
+        <li><strong>Частинами.</strong> Оплату можна розділити на 2–6 платежів.</li>
+        <li><strong>Фіксована ціна.</strong> На перший навчальний рік ціна не змінюється.</li>
+        <li><strong>Друга дитина.</strong> Знижка 10%.</li>
+        <li><strong>Рекомендація.</strong> 600 грн за кожного учня, якого ви порадили.</li>
+        <li><strong>Наступний рівень.</strong> Сертифікат на 1 000 грн випускникам.</li>
+      </ul>
+      <div class="prices__actions">
+        <a class="btn btn--accent" href="#zapys">Записатися на пробне</a>
+        <FutureLink note="Розділ у розробці">Повний розклад</FutureLink>
+      </div>
+    </div>
+  </div>
+</Section>

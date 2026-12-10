@@ -1,0 +1,24 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import { formats } from "../data/site";
+---
+<Section id="formats" class="formats">
+  <div class="container">
+    <div class="section-head">
+      <h2>Короткі формати: міні-курси, табори, майстер-класи</h2>
+    </div>
+    <ul class="index-rows">
+      {formats.map((f) => (
+        <li class="index-row">
+          <h3 class="index-row__name">{f.name}</h3>
+          <p class="index-row__ages">{f.ages}</p>
+          <p class="index-row__time">{f.duration}</p>
+          <p class="index-row__price">{f.price}</p>
+          {f.detail && <p class="index-row__detail">{f.detail}</p>}
+          <FutureLink note="Розділ у розробці" class="index-row__more">Детальніше</FutureLink>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Section>

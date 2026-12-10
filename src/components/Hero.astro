@@ -1,0 +1,36 @@
+---
+import Section from "./Section.astro";
+import Icon from "./Icon.astro";
+import { levels, AGES } from "../data/site";
+
+const H1 = "Комп'ютерні курси для школярів 8–17 років у Львові та онлайн";
+---
+<Section id="hero" rec="R-001,R-008" class="hero">
+  <div class="container hero__inner">
+    <h1 class="hero__title" data-rec="R-104,R-201,GA-R007,MA-R007,GA-R004">{H1}</h1>
+    <p class="hero__lead">
+      Програмування, робототехніка, веб і дизайн за віковими рівнями — на Федьковича, 60А, і онлайн.
+    </p>
+    <div class="hero__actions">
+      <a class="btn btn--accent btn--lg" href="#zapys">Записатися на безкоштовне пробне</a>
+      <a class="text-link" href="#programs"><span>Підібрати програму за віком</span> <Icon name="arrow" size={18} /></a>
+    </div>
+
+    <div class="ruler" role="group" aria-labelledby="ruler-q">
+      <p class="ruler__q" id="ruler-q">Скільки років дитині?</p>
+      <ul class="ruler__levels">
+        {levels.map((l, i) => (
+          <li class="ruler__level" style={`--from:${l.from - 7};--to:${l.to - 6};--i:${i}`}>
+            <a class="level-bar" href="#programs" data-age={l.id}>
+              <span class="level-bar__age">{l.label}<span class="level-bar__unit"> років</span></span>
+              <span class="level-bar__lead">{l.lead}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <ol class="ruler__ticks" aria-hidden="true">
+        {AGES.map((a) => <li><span class="tick__num" data-n={a}></span><span class="tick__mark"></span></li>)}
+      </ol>
+    </div>
+  </div>
+</Section>

@@ -1,0 +1,60 @@
+---
+import Icon from "./Icon.astro";
+import { contacts } from "../data/site";
+
+const nav = [
+  { href: "#programs", label: "Програми" },
+  { href: "#prices", label: "Ціни та розклад" },
+  { href: "#approach", label: "Чому ми" },
+  { href: "#faq", label: "Питання" },
+  { href: "#zapys", label: "Контакти" },
+];
+---
+<header class="site-header" data-rec="R-004">
+  <div class="container site-header__row">
+    <a class="logo" href="#top" aria-label="Академія СТАРТ_ІТ — на початок сторінки">
+      <picture>
+        <source type="image/webp" srcset="/img/logo-48.webp 1x, /img/logo-96.webp 2x" />
+        <img src="/img/logo-48.png" srcset="/img/logo-96.png 2x" width="69" height="48" alt="СТАРТ_ІТ" />
+      </picture>
+      <span class="logo__name">Львівська<br />Академія</span>
+    </a>
+
+    <nav class="main-nav" aria-label="Головне меню">
+      <ul>
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <a class="header-phone" href={contacts.phone1.href} data-rec="R-003,GA-R005">
+        <Icon name="phone" size={20} />
+        <span class="header-phone__num">{contacts.phone1.label}</span>
+        <span class="visually-hidden header-phone__sr">Зателефонувати: {contacts.phone1.full}</span>
+      </a>
+      <a class="btn btn--accent btn--sm header-cta" href="#zapys">Записатися на пробне</a>
+      <button class="menu-toggle" type="button" popovertarget="menu" aria-label="Відкрити меню">
+        <Icon name="menu" size={24} />
+      </button>
+    </div>
+  </div>
+
+  <div id="menu" class="menu-sheet" popover aria-label="Меню">
+    <div class="container menu-sheet__inner">
+      <div class="menu-sheet__top">
+        <span class="menu-sheet__title">Меню</span>
+        <button class="menu-close" type="button" popovertarget="menu" popovertargetaction="hide" aria-label="Закрити меню">
+          <Icon name="close" size={24} />
+        </button>
+      </div>
+      <ul class="menu-sheet__nav">
+        {nav.map((n) => <li><a href={n.href} data-close-menu>{n.label}</a></li>)}
+      </ul>
+      <div class="menu-sheet__channels">
+        <a class="btn btn--accent btn--block" href={contacts.phone1.href}><Icon name="phone" /> Зателефонувати</a>
+        <a class="btn btn--line btn--block" href={contacts.viber}><Icon name="viber" /> Viber</a>
+        <a class="btn btn--line btn--block" href={contacts.telegram}><Icon name="telegram" /> Telegram</a>
+      </div>
+    </div>
+  </div>
+</header>

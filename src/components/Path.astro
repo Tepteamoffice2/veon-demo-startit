@@ -1,0 +1,48 @@
+---
+import Section from "./Section.astro";
+import { levels, studios } from "../data/site";
+
+const steps = [
+  { level: levels[0], what: "Цікава інформатика", time: "14 місяців" },
+  { level: levels[1], what: "Базова комп'ютерна підготовка", time: "2 роки" },
+  { level: levels[2], what: "Комплексна, поглиблена з програмування (IoT та ШІ) або спеціалізована підготовка", time: "2 роки" },
+  { level: levels[3], what: "Веб-розробка, професійний дизайн або розробка ПЗ. IoT", time: "10 місяців" },
+];
+---
+<Section id="path" class="path">
+  <div class="container">
+    <div class="section-head">
+      <h2>Чотири рівні: дитина росте — програма росте разом з нею</h2>
+      <p class="section-head__lead">Після свого рівня учень переходить на наступний, а випускник отримує сертифікат на 1 000 грн для навчання далі.</p>
+    </div>
+
+    <ol class="stairs">
+      {steps.map((s, i) => (
+        <li class="stair" style={`--i:${i};--from:${s.level.from - 7};--to:${s.level.to - 6}`} data-reveal>
+          <span class="stair__age">{s.level.label}<span class="stair__unit"> років</span></span>
+          <span class="stair__what">{s.what}</span>
+          <span class="stair__time">{s.time}</span>
+        </li>
+      ))}
+    </ol>
+
+    <div class="path__studios">
+      <figure class="path__photo">
+        <img
+          src="/img/pidlitky-640.webp"
+          srcset="/img/pidlitky-420.webp 420w, /img/pidlitky-640.webp 640w, /img/pidlitky-860.webp 860w"
+          sizes="(min-width: 1024px) 560px, 100vw"
+          width="860" height="573" loading="lazy" decoding="async"
+          alt="Двоє старшокласників працюють за ноутбуками на занятті в академії"
+          data-rec="R-101"
+        />
+      </figure>
+      <div class="studios">
+        <h3>П'ять студій академії</h3>
+        <ul class="studios__list">
+          {studios.map((s) => <li>{s}</li>)}
+        </ul>
+      </div>
+    </div>
+  </div>
+</Section>

@@ -1,0 +1,47 @@
+---
+import Section from "./Section.astro";
+import { partners } from "../data/site";
+---
+<Section id="approach" class="approach">
+  <div class="container approach__grid">
+    <div class="approach__text">
+      <h2>Авторська програма і партнери з IT-індустрії</h2>
+      <dl class="facts">
+        <div class="facts__row">
+          <dt>Методологія</dt>
+          <dd>Навчаємо за методологією Інституту майбутнього США та Microsoft Class of 2030.</dd>
+        </div>
+        <div class="facts__row">
+          <dt>Авторське право</dt>
+          <dd>Програму академії зареєстровано як авторську 09.01.2019.</dd>
+        </div>
+        <div class="facts__row">
+          <dt>Викладачі</dt>
+          <dd>Заняття ведуть фахівці IT-компаній.</dd>
+        </div>
+        <div class="facts__row">
+          <dt>Освіта Львова</dt>
+          <dd>Меморандум з управлінням освіти і науки Львівської ОДА; співпраця з IT- та освітнім департаментами Львівської міськради.</dd>
+        </div>
+      </dl>
+    </div>
+
+    <figure class="approach__photo" data-rec="R-009,R-101">
+      <img
+        src="/img/zanyattya-640.webp"
+        srcset="/img/zanyattya-420.webp 420w, /img/zanyattya-640.webp 640w, /img/zanyattya-860.webp 860w"
+        sizes="(min-width: 1024px) 600px, 100vw"
+        width="860" height="573" loading="lazy" decoding="async"
+        alt="Учні молодшого віку на занятті за ноутбуками"
+      />
+      <figcaption>Заняття в академії, БЦ «Технопарк»</figcaption>
+    </figure>
+
+    <div class="partners">
+      <h3 class="partners__title">Партнери академії</h3>
+      <ul class="partners__list">
+        {partners.map((p) => <li>{p}</li>)}
+      </ul>
+    </div>
+  </div>
+</Section>

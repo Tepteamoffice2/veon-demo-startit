@@ -1,0 +1,50 @@
+---
+import Section from "./Section.astro";
+import Icon from "./Icon.astro";
+import { contacts } from "../data/site";
+---
+<Section id="zapys" rec="R-011,S-R006,MA-R007" class="zapys">
+  <div class="container zapys__grid">
+    <div class="zapys__head">
+      <h2>Перше заняття — безкоштовне</h2>
+      <p class="zapys__hint" id="zapys-hint" aria-live="polite">Скажіть вік дитини — підберемо групу і час пробного заняття.</p>
+    </div>
+
+    <div class="zapys__channels">
+      <a class="btn btn--ink btn--xl" href={contacts.phone1.href}>
+        <Icon name="phone" size={22} />
+        <span>Зателефонувати <span class="btn__sub">{contacts.phone1.label}</span></span>
+      </a>
+      <a class="btn btn--ink btn--xl" href={contacts.viber}>
+        <Icon name="viber" size={22} />
+        <span>Написати у Viber</span>
+      </a>
+      <a class="btn btn--ink btn--xl" href={contacts.telegram}>
+        <Icon name="telegram" size={22} />
+        <span>Написати в Telegram</span>
+      </a>
+    </div>
+
+    <dl class="zapys__info">
+      <div>
+        <dt>Другий телефон</dt>
+        <dd><a href={contacts.phone2.href}>{contacts.phone2.full}</a></dd>
+      </div>
+      <div>
+        <dt>E-mail</dt>
+        <dd><a href={contacts.email.href}>{contacts.email.label}</a></dd>
+      </div>
+      <div>
+        <dt>Адреса</dt>
+        <dd>
+          {contacts.address}<br />
+          <a href={contacts.map} rel="noopener" target="_blank">Відкрити на карті<span class="visually-hidden"> (нова вкладка)</span></a>
+        </dd>
+      </div>
+      <div>
+        <dt>Години</dt>
+        <dd>{contacts.hours}</dd>
+      </div>
+    </dl>
+  </div>
+</Section>

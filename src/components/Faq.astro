@@ -1,0 +1,17 @@
+---
+import Section from "./Section.astro";
+import { faq } from "../data/site";
+---
+<Section id="faq" class="faq">
+  <div class="container faq__grid">
+    <h2>Питання батьків</h2>
+    <div class="faq__list">
+      {faq.map((f) => (
+        <details class="qa">
+          <summary class="qa__q"><span>{f.q}</span><span class="qa__sign" aria-hidden="true"></span></summary>
+          <p class="qa__a">{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</Section>

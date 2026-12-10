@@ -1,0 +1,48 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { contacts, socials } from "../data/site";
+const year = new Date().getFullYear();
+---
+<footer id="footer" class="site-footer">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <a class="logo logo--footer" href="#top" aria-label="Академія СТАРТ_ІТ — на початок сторінки">
+        <picture>
+          <source type="image/webp" srcset="/img/logo-96.webp 1x, /img/logo-144.webp 2x" />
+          <img src="/img/logo-96.png" width="139" height="96" alt="СТАРТ_ІТ" loading="lazy" />
+        </picture>
+      </a>
+      <p>Львівська Академія СТАРТ_ІТ — комп'ютерна підготовка школярів 8–17 років.</p>
+    </div>
+
+    <div>
+      <h2 class="site-footer__h">Контакти</h2>
+      <ul class="site-footer__list">
+        <li><a href={contacts.phone1.href}>{contacts.phone1.full}</a></li>
+        <li><a href={contacts.phone2.href}>{contacts.phone2.full}</a></li>
+        <li><a href={contacts.email.href}>{contacts.email.label}</a></li>
+        <li>{contacts.address}</li>
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="site-footer__h">Соцмережі</h2>
+      <ul class="site-footer__list">
+        {socials.map((s) => <li><a href={s.href} rel="noopener" target="_blank">{s.name}<span class="visually-hidden"> (нова вкладка)</span></a></li>)}
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="site-footer__h">Розділи</h2>
+      <ul class="site-footer__list">
+        <li><FutureLink note="Розділ у розробці">Про академію</FutureLink></li>
+        <li><FutureLink note="Розділ у розробці">Новини та майстер-класи</FutureLink></li>
+        <li><FutureLink note="Розділ у розробці">Відгуки</FutureLink></li>
+        <li><FutureLink note="Розділ у розробці">Політика конфіденційності</FutureLink></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container site-footer__legal" data-rec="R-010">
+    <p>© <span data-year>{year}</span> {contacts.legal}</p>
+  </div>
+</footer>
